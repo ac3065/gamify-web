@@ -3,7 +3,6 @@ import Header from './Header';
 import SubHeader from './SubHeader';
 import LeftSidebar from './LeftSidebar';
 import MainContent from './MainContent.jsx';
-import RightSidebar from './RightSidebar';
 import BottomNavigation from './BottomNavigation';
 import MobileMenu from './MobileMenu';
 
@@ -11,24 +10,26 @@ const Layout = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-white text-black">
+    <div className="flex h-full min-h-0 flex-col overflow-hidden bg-white text-black">
       {/* HEADER */}
       <Header onMenuClick={() => setIsMobileMenuOpen(true)} />
 
       {/* CATEGORY SCROLL */}
-      <SubHeader />
+      <div className="shrink-0">
+        <SubHeader />
+      </div>
 
-      {/* MAIN LAYOUT */}
-      <div className="flex">
+      {/* MAIN LAYOUT — fills viewport below header stack; no document scroll */}
+      <div className="flex min-h-0 flex-1 flex-row overflow-hidden">
+        {/* SIDEBAR — desktop only; own scroll; mobile uses hamburger + MobileMenu */}
+        <LeftSidebar />
 
-        {/* SIDEBAR — hidden on mobile, visible on desktop */}
-        <LeftSidebar className="hidden lg:block" />
-
-        {/* MAIN CONTENT — takes remaining space, never full width */}
-        <div className="flex-1 min-w-0">
-          <MainContent />
+        {/* MAIN CONTENT — independent vertical scroll */}
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain scroll-smooth pb-20 lg:pb-0">
+            <MainContent />
+          </div>
         </div>
-
       </div>
 
       {/* MOBILE BOTTOM NAV */}

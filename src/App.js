@@ -3,7 +3,7 @@ import Layout from './components/Layout';
 
 function App() {
   return (
-    <div className="App">
+    <div className="App h-full min-h-0">
       <Layout />
     </div>
   );

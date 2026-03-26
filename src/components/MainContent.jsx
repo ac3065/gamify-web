@@ -4,7 +4,6 @@ import TennisLive from "../components/TennisLive";
 import SportsSection from "./SportsSection";
 import CasinoProvider from "./CasinoProvider";
 import CricketSection from "./CricketSection";
-import FootballSection from "./FootballSection";
 const row1Games = [
   { name: 'COCK FIGHT', image: "https://d1zntghqrw5743.cloudfront.net/clicksmal/RG-3CJ01.webp", badge: null },
   { name: 'MARBLE HIT',  image: "https://d1zntghqrw5743.cloudfront.net/clicksmal/RG-3CJ01.webp", badge: null },
@@ -274,7 +273,7 @@ const MainContent = () => {
 
   return (
    <main
-  className="flex-1 pb-20 lg:pb-0"
+  className="min-w-0"
   style={{ background: '#e8e8e8' }}
 >
 

@@ -19,10 +19,9 @@ const LeftSidebar = ({ className = '' }) => {
   ];
 
   return (
-
-    
-    //below original 
-    <aside className={`w-64 bg-[rgb(235,231,231)] border-r border-gray-300 h-[calc(100vh-120px)] overflow-y-auto ${className}`}>
+    <aside
+      className={`hidden h-full min-h-0 w-64 shrink-0 overflow-y-auto overscroll-contain scroll-smooth border-r border-gray-300 bg-[rgb(235,231,231)] lg:flex lg:flex-col lg:sticky lg:top-0 ${className}`}
+    >
       
       <div>
         {sports.map((sport, index) => (
